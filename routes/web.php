@@ -15,14 +15,14 @@ Route::get('/login', [AuthController::class, 'showLogin']);
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Beranda dan Detail Buku (Bisa diakses pengunjung belum login dan anggota)
+// Beranda dan Detail Buku (Bisa diakses pengunjung yang belum login)
 Route::get('/anggota/beranda', [MemberController::class, 'home'])->name('member.home');
 Route::get('/anggota/peminjaman/{book}', [MemberController::class, 'showBorrowing'])->name('member.borrowing.show');
 Route::post('/anggota/peminjaman/{book}', [MemberController::class, 'storeBorrowing'])->name('member.borrowing.store');
 
-// Role: Anggota (Wajib Login Anggota)
+// Role: Anggota
 Route::middleware(['auth', 'role:anggota'])->prefix('anggota')->name('member.')->group(function () {
-    Route::get('/history', [MemberController::class, 'history'])->name('history');
+    Route::get('/riwayat', [MemberController::class, 'history'])->name('history');
     Route::get('/denda/{fine}', [MemberController::class, 'fineDetails'])->name('fine.details');
 
     Route::get('/pengembalian', [MemberController::class, 'returning'])->name('returning');

@@ -20,17 +20,17 @@
                         : route('staff.returnings.show', $activity);
                     $bookTitles = $activity->details->map(fn ($d) => $d->book->title)->join(', ');
                 @endphp
-                <a href="{{ $route }}" class="searchable-item" data-search="{{ strtolower($activity->name . ' ' . $activity->activity_code . ' ' . $activity->status) }}">
-                    <div class="flex items-center bg-[#00117E] hover:ring-2 hover:ring-[#213FFF] transition min-h-25 p-4 rounded-lg">
+                <a href="{{ $route }}" class="searchable-item" data-search="{{ strtolower($activity->member->name . ' ' . $bookTitles) }}">
+                    <div class="flex items-center bg-[#00117E] hover:ring-2 hover:ring-[#213FFF] transition h-25 p-4 rounded-lg">
                         <img src="{{ asset('images/download-removebg-preview.png') }}" class="mr-4" alt="ProfileIcon" width="80">
                         <div class="flex flex-col gap-2">
                             <h1 class="font-bold text-lg">{{ $activity->member->name }}</h1>
                             <h1>
                                 {{ $isBorrowing ? 'Mengajukan Pinjam:' : 'Mengajukan Pengembalian:' }}
-                                <span class="font-bold">{{ $book?->title ?? 'Buku Dihapus' }}</span>
+                                <span class="font-bold">{{ $bookTitles ?? 'Buku Dihapus' }}</span>
                             </h1>
                         </div>
-                        <div class="ml-auto flex flex-col items-end gap-2">
+                        <div class="h-full ml-auto flex flex-col items-end gap-2">
                             <h1>{{ $activity->updated_at->format('d/m/Y') }}</h1>
                             <span class="px-3 py-1 rounded-lg text-xs font-bold {{ $isBorrowing ? 'bg-yellow-600/30 text-yellow-300' : 'bg-purple-600/40 text-purple-200' }}">
                                 {{ $isBorrowing ? 'Menunggu Persetujuan' : 'Ajuan Pengembalian' }}

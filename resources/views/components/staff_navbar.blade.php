@@ -14,7 +14,7 @@
         request()->routeIs('staff.books.index') => 'Cari Buku...',
         request()->routeIs('staff.categories.index') => 'Cari Kategori...',
         request()->routeIs('staff.fines.index') => 'Cari Denda...',
-        default => 'Cari Pengajuan / Buku...',
+        default => 'Cari Pengajuan...',
     };
 @endphp
 <nav class="fixed bg-[#00117E] h-full w-55 text-center shadow-xl/50 z-40">

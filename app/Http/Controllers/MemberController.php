@@ -40,12 +40,12 @@ class MemberController extends Controller
     {
         if (!Auth::check()) {
             return redirect()->route('login')
-                ->with('error', 'Meminjam harus login terlebih dahulu');
+                ->with('error', 'Meminjam harus login terlebih dahulu.');
         }
 
         if (Auth::user()->role === 'petugas') {
             return redirect()->route('staff.home')
-                ->with('error', 'Petugas tidak dapat meminjam buku');
+                ->with('error', 'Petugas tidak dapat meminjam buku.');
         }
 
         if ($book->stock < 1) {

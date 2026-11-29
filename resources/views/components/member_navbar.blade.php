@@ -16,7 +16,7 @@
         <a href="{{ route('member.home') }}" class="flex text-lg h-20 items-center justify-center transition {{ request()->routeIs('member.home', 'member.borrowing.*') ? $active_style : 'hover:bg-[#213FFF]/40' }}">Beranda</a>
 
         @unless($isGuest)
-            <a href="{{ route('member.history') }}" class="flex text-lg h-20 items-center justify-center transition {{ request()->routeIs('member.history', 'member.fine.*') ? $active_style : 'hover:bg-[#213FFF]/40' }}">History</a>
+            <a href="{{ route('member.history') }}" class="flex text-lg h-20 items-center justify-center transition {{ request()->routeIs('member.history', 'member.fine.*') ? $active_style : 'hover:bg-[#213FFF]/40' }}">Riwayat</a>
             <a href="{{ route('member.returning') }}" class="flex text-lg h-20 items-center justify-center transition {{ request()->routeIs('member.returning*') ? $active_style : 'hover:bg-[#213FFF]/40' }}">Pengembalian</a>
         @endunless
     </div>

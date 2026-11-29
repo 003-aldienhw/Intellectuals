@@ -15,7 +15,7 @@
                     <img src="{{ asset('images/edit-svgrepo-com.png') }}" alt="Edit" width="24">
                 </button>
 
-                <img src="{{ asset('images/download-removebg-preview.png') }}" alt="ProfileIcon" width="180">
+                <img class="ml-4.5" src="{{ asset('images/download-removebg-preview.png') }}" alt="ProfileIcon" width="180">
 
                 <form method="POST" action="{{ route('staff.members.destroy', $member) }}" onsubmit="return confirm('Yakin ingin menghapus anggota ini?')">
                     @csrf
