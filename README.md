@@ -8,11 +8,11 @@
 
 <h2 align="left">Requirements</h2>
 
-- <h3>PHP (^8.3 with activated extensions, such as `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, and `gd`)</h3>
+- PHP (^8.3 with activated extensions, such as `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, and `gd`)
 
-- <h3>Composer and Node.js + npm</h3>
+- Composer and Node.js + npm
 
-- <h3>Mysql / MariaDB (like XAMPP) that activated</h3>
+- Mysql / MariaDB (like XAMPP) that activated
 
 <h2 align="left">How to run</h2>
 
