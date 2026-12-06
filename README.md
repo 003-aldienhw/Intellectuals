@@ -1,7 +1,5 @@
 <h1 align="Center">Intellectuals</h1>
 
-<p>An online library app.</p>
-
 <h2 align="left">Description</h2>
 
 <p>This is a program I created using laravel and tailwindcss for a school project about library app.</p>
