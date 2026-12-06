@@ -25,7 +25,14 @@
                             <h1 class="font-bold text-lg">{{ $member->name }} <span class="text-sm text-gray-300">({{ $member->member_code }})</span></h1>
                             <h1>Bergabung {{ $member->created_at->format('d/m/Y') }}</h1>
                         </div>
-                        <span class="ml-auto px-3 py-1 rounded-lg text-sm font-bold {{ $member->status === 'Aktif' ? 'bg-[#137000] text-[#46FF21]' : 'bg-[#650000] text-[#FF5D5D]' }}">
+                        <span class="ml-auto px-3 py-1 rounded-lg text-sm font-bold <?php
+                            if ($member->status === 'Murid') {
+                                echo 'bg-[#137000] text-[#46FF21]';
+                            } elseif ($member->status === 'Guru') {
+                                echo 'bg-[#650000] text-[#FF5D5D]';
+                            } elseif ($member->status === 'Tamu') {
+                                echo 'bg-[#3E008B] text-[#7C3AED]';
+                            } ?>">
                             {{ $member->status }}
                         </span>
                     </div>
